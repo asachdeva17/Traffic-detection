@@ -4,7 +4,7 @@ import numpy as np
 
 LOW_MAX = 3
 MEDIUM_MAX = 7
-MIN_AREA=150
+MIN_AREA=300
 ROAD_POLYGON = [(0.51, 0.38), (0.60, 0.38), (0.76, 1.0), (0.39, 1.0)]
 
 def congestion_level(average):
