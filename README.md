@@ -11,3 +11,31 @@ Developed in a text-based app as well as Graphical User Interface app
 6. cv2.morphologyEx with MORPH_OPEN removes small specks and thin lines such as lane markings and cv2.morphologyEx with MORPH_CLOSE fills small gaps inside vehicles so each one becomes a single solid shape.
 7. Counts are averaged for each frame during the interval length.
 8. Average counts are then compared against low, medium, max values and then results labeled.
+
+There are 2 applications
+1. *CLI APP* Text base application that runs on command line (cli_app.py)
+2. *GUI APP* Tkinter based app with buttons and dialog box (gui_app.py)
+
+## Requirements
+- Python 3 or newer
+- OpenCV, tkinter and numpy directories
+
+## How to run
+Put a traffic video in the project folder, then run:
+- "py cli_app.py" for text version
+- "py gui_app.py" for GUI version
+
+In both apps, choose a video and enter an interval in seconds (for example 5).
+While the video plays, press 'Q' to stop early or SPACE key to pause for 5 seconds.
+
+## Limitations
+- Currently the road polygon coordinates are fixed but these should be changed provided any different video is used.
+- Minimum area is specified as 300 so smaller vehicles could be potentially excluded
+- Steady camera footage needed
+
+** sampleVideo sourced from https://www.pexels.com/@seyhmuskino/ **
+## Author and Module
+Aman Sachdeva, Foundations of Programming and Software Engineering [CSC-44102-2026-SEM1-A]
+
+
+
