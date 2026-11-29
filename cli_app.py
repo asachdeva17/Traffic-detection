@@ -1,5 +1,6 @@
 from trafficdetection import video_count
 import os
+import time
 
 def main_menu():
     print("==========================================")
@@ -15,7 +16,7 @@ def show_options():
 
 def path_input():
     while True:
-        path = input(r"Enter the path of the video file(Example - C:\Users\amans\OneDrive\Documents\example.mp4): ")
+        path = input(r"Enter the path of the video file(Example - C:\Users\amans\OneDrive\Documents\example.mp4): "+ "\n")
         if os.path.isfile(path):
             return path
         print("File not found. Check the path and try again.")
@@ -41,6 +42,22 @@ def main():
         if choice == "1":
             path = path_input()
             interval = video_interval()
+            print("Analysis loading... "+ "\n" + "press Q to stop early" + "\n" + "press SPACE key to pause for 5 seconds")
+            print("Loading", end="")
+            for i in range(4):
+                time.sleep(1)
+                print(".", end = "", flush=True)
+            print()
+            report = video_count(path, interval)
+            if report is None:
+                print("Could not open the video.")
+            elif not report.intervals:
+                print("No results. The video may be too short.")
+            else:
+                for r in report.intervals:
+                    print(f"{r.start_time:.0f}s to {r.end_time:.0f}s: average {r.average_count:.1f}, {r.level}")
+                print("Overall:", report.overall_level())
+                
         elif choice == "2":
             print("Thank you. Have a nice day!")
             break

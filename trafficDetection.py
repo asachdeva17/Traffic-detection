@@ -112,3 +112,9 @@ if __name__ == "__main__":
             print(f"{r.start_time:.0f}s to {r.end_time:.0f}s: average {r.average_count:.1f}, {r.level}")
         if result.intervals:
             print("Overall:", result.overall_level())
+
+    import cv2
+    v = cv2.VideoCapture("sampleVideo.mp4")
+    print("FPS:", v.get(cv2.CAP_PROP_FPS))
+    print("Frames:", v.get(cv2.CAP_PROP_FRAME_COUNT))
+    print("Length (s):", v.get(cv2.CAP_PROP_FRAME_COUNT) / v.get(cv2.CAP_PROP_FPS))
