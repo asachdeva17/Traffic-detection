@@ -1,6 +1,6 @@
 import tkinter as tk
 from tkinter import filedialog, messagebox
-from trafficDetection import video_count
+from trafficdetection import video_count
 
 selected_path = ""
 
