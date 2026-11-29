@@ -1,2 +1,13 @@
 # Traffic-detection
-Take a sample video and count the number of vehicles on the road to categorize the traffic as low, medium or high
+Take a sample video and count the number of vehicles on the road to categorize the traffic as low, medium or high.
+Developed in a text-based app as well as Graphical User Interface app
+
+## How it works
+1. Defined maximums for low, medium and high levels.
+2. Defined min area to be categorized as vehicle.
+3. Defined a road polygon with top-left, top-righ, bottom-left, bottom-right coordintes. (This needs to be updated in case any other video is taken to match the road area resp)
+4. Video is read frame by frame and the non moving pixels are recognised as the road while the moving pixels with area>min_area are vehicles.
+5. The mask is cleaned in three steps: cv2.threshold turns grey shadow pixels black, keeping only bright moving objects
+6. cv2.morphologyEx with MORPH_OPEN removes small specks and thin lines such as lane markings and cv2.morphologyEx with MORPH_CLOSE fills small gaps inside vehicles so each one becomes a single solid shape.
+7. Counts are averaged for each frame during the interval length.
+8. Average counts are then compared against low, medium, max values and then results labeled.
