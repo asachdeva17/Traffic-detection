@@ -15,10 +15,22 @@ def show_options():
 
 def path_input():
     while True:
-        path = input("Enter the path of the video file: ")
+        path = input(r"Enter the path of the video file(Example - C:\Users\amans\OneDrive\Documents\example.mp4): ")
         if os.path.isfile(path):
             return path
         print("File not found. Check the path and try again.")
+
+def video_interval():
+    while True:
+        text = input("Enter the interval in seconds (e.g. 5 or 10): ")
+        try:
+            seconds = int(text)
+        except ValueError:
+            print("Please enter a whole number.")
+            continue
+        if seconds > 0:
+            return seconds
+        print("The interval must be greater than 0.")
 
 def main():
     main_menu()
@@ -28,7 +40,7 @@ def main():
 
         if choice == "1":
             path = path_input()
-            print("Video selected:", path)
+            interval = video_interval()
         elif choice == "2":
             print("Thank you. Have a nice day!")
             break
