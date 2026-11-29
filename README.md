@@ -33,7 +33,12 @@ While the video plays, press 'Q' to stop early or SPACE key to pause for 5 secon
 - Minimum area is specified as 300 so smaller vehicles could be potentially excluded
 - Steady camera footage needed
 
+## Gen AI Acknowledgement 
+Gen AI has been used as reviewer and for Git and GitHub assistance.
+
+## Video source
 ** sampleVideo sourced from https://www.pexels.com/@seyhmuskino/ **
+
 ## Author and Module
 Aman Sachdeva, Foundations of Programming and Software Engineering [CSC-44102-2026-SEM1-A]
 
